@@ -29,12 +29,12 @@ Avaliador(a): Renan Martins
 
 ## Lighthouse (Acessibilidade, Desktop)
 
-- Antes dos consertos: __
-- Depois do Passo A6: __
-- Depois do Passo A7: __
-- Depois do Passo A8: __
+- Antes dos consertos: 47
+- Depois do Passo A6: 93
+- Depois do Passo A7: 100
+- Depois do Passo A8: 100
 
 ## Teste do teclado
 
 - Antes: consegui cadastrar um cliente só com o teclado? Não. O foco é invisível, o Tab não chega no "POST" e o Enter não envia.
-- Depois: __
+- Depois: Sim. O foco é visível, o Tab chega em todos os campos e botões (inclusive Editar e Remover) e o Enter envia o formulário.
