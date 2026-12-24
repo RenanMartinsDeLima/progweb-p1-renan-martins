@@ -59,7 +59,8 @@ function cancelarEdicaoCliente() {
 }
 
 async function removerCliente(id) {
-  if (!confirm(`Remover o cliente #${id}?`)) return;
+  const cliente = clientes.get().clientes.find((c) => c.id === id);
+  if (!confirm(`Remover o cliente ${cliente.nome}?`)) return;
   aviso.limpar();
   try {
     await clienteService.remover(id);
@@ -135,7 +136,10 @@ function cancelarEdicaoIngresso() {
 }
 
 async function removerIngresso(id) {
-  if (!confirm(`Remover o ingresso #${id}?`)) return;
+  const ingresso = ingressos.get().ingressos.find((i) => i.id === id);
+  const dono = clientes.get().clientes.find((c) => String(c.id) === String(ingresso.clienteId));
+  const nome = dono?.nome ?? `cliente #${ingresso.clienteId} (removido)`;
+  if (!confirm(`Remover o ingresso do assento ${ingresso.assento}, de ${nome}?`)) return;
   aviso.limpar();
   try {
     await ingressoService.remover(id);

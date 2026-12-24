@@ -2,6 +2,10 @@ import { api } from '../api.js';
 
 // const TIPOS = ['corrente', 'poupanca'];
 
+// Faixa de assentos da sala (a mesma do min/max no index.html)
+const ASSENTO_MIN = 1;
+const ASSENTO_MAX = 50;
+
 function preparar({ status, assento, clienteId }) {
   const dados = {
     assento: (assento ?? ''),
@@ -13,8 +17,9 @@ function preparar({ status, assento, clienteId }) {
   // if (saldo === '' || Number.isNaN(Number(saldo))) {
   //   throw new Error('Informe o saldo em números.');
   // }
-  if (dados.assento === '' || Number.isNaN(Number(assento))) {
-    throw new Error('Informe o assento em números.');
+  const numero = Number(dados.assento);
+  if (dados.assento === '' || !Number.isInteger(numero) || numero < ASSENTO_MIN || numero > ASSENTO_MAX) {
+    throw new Error(`Informe um assento de ${ASSENTO_MIN} a ${ASSENTO_MAX}.`);
   }
   // if (!dados.status) throw new Error('Informe o status em números.');
   

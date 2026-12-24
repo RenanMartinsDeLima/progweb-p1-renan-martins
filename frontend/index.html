@@ -115,7 +115,9 @@
             </div> -->
             <div class="mb-3">
               <label for="ingresso-assento" class="form-label">Assento</label>
-              <input id="ingresso-assento" name="assento" type="number" step="1" class="form-control" required>
+              <input id="ingresso-assento" name="assento" type="number" min="1" max="50" step="1" class="form-control"
+                aria-describedby="assento-dica" required>
+              <div id="assento-dica" class="form-text">Números inteiros de 1 a 50.</div>
             </div>
             <div class="d-flex gap-2">
               <button id="ingresso-salvar" type="submit" class="btn btn-primary">Adicionar ingresso</button>

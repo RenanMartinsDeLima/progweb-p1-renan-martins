@@ -97,7 +97,6 @@ export const ingressoView = {
     el.form.clienteId.value = ingresso.clienteId;
     // el.form.tipo.value = ingresso.tipo;
     el.form.assento.value = ingresso.assento;
-    el.form.status.value = ingresso.status;
     el.form.assento.focus();
   },
 
